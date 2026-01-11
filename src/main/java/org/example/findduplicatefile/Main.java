@@ -9,7 +9,7 @@ import java.nio.file.Files;
 import java.security.MessageDigest;
 import java.util.*;
 
-/**
+/** 找出重复的文件， 未完工。
  * @author moyuan
  * @since 2026/1/11
  */
@@ -18,7 +18,7 @@ public class Main {
     /**
      * 需要计算文件哈希的文件目录
      */
-    private final static String PIC_DIRECTORY = "/Volumes/ZBF移动硬盘/我的照片/2014年照片";
+    private final static String PIC_DIRECTORY = "/Volumes/ZBF移动硬盘/我的照片/2015年照片";
 
     private static final Map<String, List<File>> hashToFile = new HashMap<>();
 
@@ -32,6 +32,16 @@ public class Main {
             }
         }
     }
+
+//    public static void main(String[] args) throws Exception {
+//
+//        File file1 = new File("/Volumes/ZBF移动硬盘/我的照片/2014年照片/._2014-05-11 113714.jpg");
+//        File file2 = new File("/Volumes/ZBF移动硬盘/我的照片/2014年照片/._2014-05-11 113407.jpg");
+//        File file3 = new File("/Volumes/ZBF移动硬盘/我的照片/2014年照片/._2014-05-11 113355.jpg");
+//        System.out.println(getFileHash(file1));
+//        System.out.println(getFileHash(file2));
+//        System.out.println(getFileHash(file3));
+//    }
 
     /**
      * 读取文件的创建时间，重命文件，新的文件名带日期。
@@ -54,6 +64,7 @@ public class Main {
                     } catch (Exception e) {
                         throw new RuntimeException(e);
                     }
+
                     hashToFile.computeIfAbsent(hash, k -> new ArrayList<>()).add(childFile);
                 } else if (childFile.isDirectory()) {
                     findDuplicateImage(childFile);
@@ -84,6 +95,9 @@ public class Main {
     }
 
     private static boolean isImageFile(File file) {
+        if (file.getName().startsWith(".")) {
+            return false;
+        }
         String name = file.getName().toLowerCase();
         return name.endsWith(".jpg") || name.endsWith(".jpeg") || name.endsWith(".png") || name.endsWith(".gif") || name.endsWith(".bmp") || name.endsWith(".webp");
     }
