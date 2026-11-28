@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# 模型文件由 scripts/fetch_models.py 下载，不入库
+models/*.onnx
+
+# 运行期产物
+.cache/
+out/
+*.csv
