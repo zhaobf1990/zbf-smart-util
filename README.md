@@ -15,11 +15,17 @@
 
 ```bash
 cd java/smart-util
-mvn compile
-java -cp target/classes org.example.renamepic.Main
+mvn clean compile
+
+# 照片按拍摄日期重命名。目录也可以直接跟在命令后面；加 -n 是试运行，只打印计划不改文件
+java -cp "target/classes:target/lib/*" org.example.renamepic.Main /path/to/photos -n
+java -cp "target/classes:target/lib/*" org.example.renamepic.Main /path/to/photos
+
+# 查找重复文件
+java -cp "target/classes:target/lib/*" org.example.findduplicatefile.Main
 ```
 
-两个工具要处理的目录写在各自 `Main` 类的 `PIC_DIRECTORY` 常量里，跑之前先改。
+目录也可以写在各自 `Main` 类的 `PIC_DIRECTORY` 常量里，命令行参数优先级更高。
 
 **Python**
 

@@ -37,4 +37,47 @@
 
     </dependencies>
 
+    <build>
+        <plugins>
+            <!--
+              把运行期依赖复制到 target/lib，运行工具时用 -cp "target/classes:target/lib/*"。
+              不手工拼 -cp 的原因：漏掉 metadata-extractor / slf4j 会直接抛 NoClassDefFoundError。
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <!-- 版本锁定在 3.0.1：更高版本的插件依赖在本机离线仓库里不完整 -->
+                <version>3.0.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                            <overWriteReleases>false</overWriteReleases>
+                            <overWriteSnapshots>true</overWriteSnapshots>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!--
+              本项目不引入 JUnit，回归验证跑 src/test 下的 main 方法自检（见 README「怎么验证」）。
+              显式跳过 surefire，避免它去下载 surefire-junit3 provider 失败。
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>2.12.4</version>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
 </project>
